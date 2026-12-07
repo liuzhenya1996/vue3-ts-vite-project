@@ -25,6 +25,11 @@ const router = createRouter({
       name: 'scroll-to-load-more',
       component: ScrollToLoadMore,
     },
+    {
+      path: '/javascript-editor',
+      name: 'javascript-editor',
+      component: () => import('./components/JavaScriptEditor.vue'),
+    },
   ],
 })
 

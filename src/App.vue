@@ -8,6 +8,7 @@ import { RouterLink, RouterView } from 'vue-router';
       <RouterLink to="/timetable">课程表</RouterLink>
       <RouterLink to="/timetable-column">按列课程表</RouterLink>
       <RouterLink to="/scroll-to-load-more">滚动加载更多</RouterLink>
+      <RouterLink to="/javascript-editor">JavaScript 编辑器</RouterLink>
     </nav>
     <!-- keep-alive 用于缓存路由组件，避免重复渲染 -->
     <router-view v-slot="{ Component }">
@@ -28,6 +29,7 @@ import { RouterLink, RouterView } from 'vue-router';
 
 .app-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   margin-bottom: 24px;
 }
