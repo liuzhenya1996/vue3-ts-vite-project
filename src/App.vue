@@ -9,7 +9,12 @@ import { RouterLink, RouterView } from 'vue-router';
       <RouterLink to="/timetable-column">按列课程表</RouterLink>
       <RouterLink to="/scroll-to-load-more">滚动加载更多</RouterLink>
     </nav>
-    <RouterView />
+    <!-- keep-alive 用于缓存路由组件，避免重复渲染 -->
+    <router-view v-slot="{ Component }">
+      <keep-alive>
+        <component :is="Component" />
+      </keep-alive>
+    </router-view>
   </div>
 </template>
 
