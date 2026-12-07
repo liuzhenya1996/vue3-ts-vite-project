@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import Timetable from './components/Timetable.vue';
-import TimetableColumn from './components/TimetableColumn.vue';
-import ScrollToLoadMore from './scrollToLoadMore/scrollToLoadMore.vue';
+import { RouterLink, RouterView } from 'vue-router';
 </script>
 
 <template>
   <div class="app">
-    <!-- <h1>Vue3 + TypeScript + Vite 课程表</h1> -->
-    <!-- <Timetable /> -->
-    <!-- <TimetableColumn /> -->
-    <ScrollToLoadMore />
+    <nav class="app-nav" aria-label="页面导航">
+      <RouterLink to="/timetable">课程表</RouterLink>
+      <RouterLink to="/timetable-column">按列课程表</RouterLink>
+      <RouterLink to="/scroll-to-load-more">滚动加载更多</RouterLink>
+    </nav>
+    <RouterView />
   </div>
 </template>
 
@@ -19,6 +19,22 @@ import ScrollToLoadMore from './scrollToLoadMore/scrollToLoadMore.vue';
   max-width: 1000px;
   margin: 0 auto;
   padding: 20px;
+}
+
+.app-nav {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.app-nav a {
+  color: #2c3e50;
+  text-decoration: none;
+}
+
+.app-nav a.router-link-active {
+  color: #42b983;
+  font-weight: 600;
 }
 
 h1 {
